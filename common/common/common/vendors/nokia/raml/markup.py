@@ -1,0 +1,30 @@
+RAML20_XSD = 'raml20.xsd'
+RAML21_XSD = 'raml21.xsd'
+
+RAML20_NS = '{' + RAML20_XSD + '}'
+RAML21_NS = '{' + RAML21_XSD + '}'
+
+RAML20_VERSION = '2.0'
+RAML21_VERSION = '2.1'
+
+RAML_TAG = 'raml'
+HEADER_TAG = 'header'
+LOG_TAG = 'log'
+CMDATA_TAG = 'cmData'
+MO_TAG = 'managedObject'
+PARAMETER_TAG = 'p'
+LIST_TAG = 'list'
+ITEM_TAG = 'item'
+DEFAULTS_TAG = 'defaults'
+
+DN_ATTR = 'distName'
+TEMPLATE_DN = 'dn'
+MOC_ATTR = 'class'
+VERSION_ATTR = 'version'
+NAME_ATTR = 'name'
+XMLNS_ATTR = 'xmlns'
+PLAN_ATTR = 'plan'
+CREATED_ATTR = 'created'
+SCOPE_ATTR = 'scope'
+
+SCOPE_VAL_ALL = 'all'

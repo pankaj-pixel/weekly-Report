@@ -1,0 +1,9 @@
+{
+  "cluster_name": "ericsson-csv-import",
+  "comment": "CMBulk CSV import workflow",
+  "ebs_volume_size": 50,
+  "ecs_task_timeout": 18000,
+  "instance_type": "t3.micro",
+  "launch_type": "EC2",
+  "task_definition": "arn:aws:ecs:eu-west-2:{AWS::AccountId}:task-definition/import-csv:2"
+}

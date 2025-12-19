@@ -1,0 +1,41 @@
+moc = [
+    'com.nokia.srbts.eqmr:EQM_R',
+    'com.nokia.srbts.eqmr:APEQM_R',
+    'com.nokia.srbts.eqmr:CABINET_R',
+    'com.nokia.srbts.eqmr:SMOD_R',
+    'com.nokia.srbts.eqmr:GNSSI_R',
+    'com.nokia.srbts.hwinv:INVUNIT_R',
+    'com.nokia.srbts.eqmr:RMOD_R',
+    'com.nokia.srbts.eqmr:ANTL_R',
+    'com.nokia.srbts.mnl:CLOCK_R',
+    'com.nokia.srbts.mnl:MNL_R',
+    'com.nokia.mrbts.hw:HW',
+    'com.nokia.mrbts.hw:MODULE',
+    'com.nokia.mrbts.hw:SUBMODULE'
+]
+
+parameter = [
+    'com.nokia.mrbts:MRBTS.altitude',
+    'NOKLTE:CTRLTS.ueActiveTrcSessFlag',
+    'NOKLTE:LNBTS.btsResetRequest',
+    'NOKLTE:LNBTS.btsType',
+    'NOKLTE:LNBTS.mncLengthy',
+    'NOKLTE:LNBTS.operationalState',
+    'NOKLTE:LNBTS.supportedNumOfAnrMoi',
+    'NOKLTE:LNBTS.supportedNumOfLnadj',
+    'NOKLTE:LNCEL.cellResetRequest',
+    'NOKLTE:LNCEL.operationalState',
+    'NOKLTE:LNCEL.eutraCelId'
+    'NOKLTE:MTRACE.trcRecSessionRef',
+    'NOKLTE:SIB.dayLt',
+    'NOKLTE:SIB.ltmOff',
+    'NOKLTE:LNMME.ipAddrSec',
+    'NOKLTE:LNMME.mmeName',
+    'NOKLTE:LNMME.relMmeCap',
+    'NOKLTE:LNMME.s1LinkStatus',
+    'NOKLTE:FTM.authKeyData',
+    'NOKLTE:FTM.softwareReleaseVersion',
+    'NOKLTE:CERTH.BTSOperatorCertificate',
+    'NOKLTE:IPNO.planeMacAddr',
+    'NOKLTE:ETHLK.macAddr'
+]

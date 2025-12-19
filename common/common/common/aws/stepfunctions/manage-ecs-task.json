@@ -1,0 +1,54 @@
+{
+  "Comment": "ECS Task Manager",
+  "StartAt": "Setup Instance",
+  "States": {
+    "Setup Instance": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "arn:aws:lambda:eu-west-2:{AWS::AccountId}:function:resource-instance-setup:$LATEST",
+        "Payload": {
+          "cluster_name.$": "$.cluster_name",
+          "ebs_volume_size.$": "$.ebs_volume_size",
+          "instance_type.$": "$.instance_type"
+        }
+      },
+      "ResultSelector": {
+        "task_timeout.$": "$$.Execution.Input.ecs_task_timeout"
+      },
+      "Next": "ECS task",
+      "TimeoutSeconds": 180
+    },
+    "ECS task": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::ecs:runTask.sync",
+      "Parameters": {
+        "LaunchType.$": "$$.Execution.Input.launch_type",
+        "Cluster.$": "$$.Execution.Input.cluster_name",
+        "TaskDefinition.$": "$$.Execution.Input.task_definition"
+      },
+      "Next": "Teardown Instance",
+      "TimeoutSecondsPath": "$.task_timeout",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "Next": "Teardown Instance"
+        }
+      ]
+    },
+    "Teardown Instance": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "arn:aws:lambda:eu-west-2:{AWS::AccountId}:function:resource-instance-teardown:$LATEST",
+        "Payload": {
+          "cluster_name.$": "$$.Execution.Input.cluster_name"
+        }
+      },
+      "TimeoutSeconds": 180,
+      "End": true
+    }
+  }
+}
